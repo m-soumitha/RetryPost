@@ -8,3 +8,13 @@ rq
 httpx
 pytest
 pytest-asyncio
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+pydantic-settings
+redis
+rq
+httpx
+pytest
+pytest-asyncio

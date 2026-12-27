@@ -1,3 +1,4 @@
+from app.api.webhooks import router as webhook_router
 from fastapi import FastAPI
 
 app = FastAPI(
@@ -5,6 +6,8 @@ app = FastAPI(
     description="Reliable Webhook Delivery & Retry Platform",
     version="0.1.0",
 )
+
+app.include_router(webhook_router)
 
 
 @app.get("/", tags=["General"])
