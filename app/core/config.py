@@ -1,3 +1,4 @@
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -8,6 +9,10 @@ class Settings(BaseSettings):
     database_url: str = (
         "postgresql+psycopg://postgres:password@localhost:5432/retrypost"
     )
+
+    redis_host: str = "localhost"
+    redis_port: int = 6379
+    redis_db: int = 0
 
     model_config = SettingsConfigDict(
         env_file=".env",
