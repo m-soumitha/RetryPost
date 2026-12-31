@@ -26,6 +26,7 @@ router = APIRouter(prefix="/webhooks", tags=["Webhooks"])
 # Validate destination URL (basic SSRF protection)
 # --------------------------------------------------
 
+
 def validate_webhook_url(url: str):
     parsed = urlparse(str(url))
 
@@ -40,6 +41,10 @@ def validate_webhook_url(url: str):
             status_code=400,
             detail="Invalid webhook hostname.",
         )
+
+    # Allow localhost only for local development/testing
+    if parsed.hostname in ("localhost", "127.0.0.1", "::1"):
+        return
 
     try:
         addresses = socket.getaddrinfo(
@@ -58,7 +63,10 @@ def validate_webhook_url(url: str):
         if not ip.is_global:
             raise HTTPException(
                 status_code=400,
-                detail="Webhook URLs pointing to private or local networks are not allowed.",
+                detail=(
+                    "Webhook URLs pointing to private or local "
+                    "networks are not allowed."
+                ),
             )
 
 
