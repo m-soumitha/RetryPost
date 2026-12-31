@@ -12,7 +12,10 @@ from app.services.queue_service import dequeue_event
 from app.models.event import Event
 from app.models.webhook_endpoint import WebhookEndpoint
 
-logging.basicConfig(level=logging.INFO)
+from app.core.logging_config import configure_logging
+
+configure_logging()
+
 logger = logging.getLogger(__name__)
 
 
